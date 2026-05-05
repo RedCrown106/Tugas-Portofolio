@@ -1,0 +1,379 @@
+/* ================================
+   STYLE.CSS — Portofolio Siswa
+   ================================ */
+
+/* CSS Variables: satu tempat untuk semua warna.
+   Ketika dark mode aktif, nilai di bawah akan ditimpa oleh body.dark */
+:root {
+  --bg:       #F7F5F0;
+  --kartu:    #FFFFFF;
+  --teks:     #111111;
+  --redup:    #777777;
+  --border:   #E5E2DA;
+  --aksen:    #E87F24;
+  --aksen2:   #FFC81E;
+}
+
+body.dark {
+  --bg:     #111111;
+  --kartu:  #1C1C1C;
+  --teks:   #F0EDE6;
+  --redup:  #999999;
+  --border: #2E2E2E;
+}
+
+/* Reset dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--teks);
+  transition: background 0.3s, color 0.3s;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ================================
+   NAVIGASI
+   ================================ */
+nav {
+  display: flex;                  /* Susun isi nav secara horizontal */
+  align-items: center;
+  justify-content: space-between; /* Logo kiri, links tengah, tombol kanan */
+  padding: 16px 40px;
+  position: sticky;               /* Menempel di atas saat di-scroll */
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.nav-logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--aksen);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--redup);
+}
+
+.nav-links a:hover {
+  color: var(--aksen);
+}
+
+nav button {
+  background: var(--kartu);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* ================================
+   SECTION — pengaturan umum tiap seksi
+   ================================ */
+section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 70px 24px;
+}
+
+/* Judul tiap seksi */
+.judul-seksi {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 32px;
+}
+
+/* ================================
+   HERO
+   ================================ */
+#hero {
+  display: flex;                  /* Teks kiri, foto kanan */
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.hero-teks {
+  max-width: 520px;
+}
+
+.sapaan {
+  font-size: 16px;
+  color: var(--redup);
+  margin-bottom: 6px;
+}
+
+.hero-teks h1 {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.deskripsi {
+  color: var(--redup);
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.tombol {
+  display: inline-block;
+  background: var(--aksen);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.tombol:hover {
+  background: #D06B18;
+}
+
+/* Kotak foto — bisa diganti dengan tag <img> */
+.foto-placeholder {
+  width: 200px;
+  height: 200px;
+  border-radius: 14px;
+  background: var(--aksen2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  flex-shrink: 0;
+}
+
+/* ================================
+   KARTU
+   ================================ */
+.kartu {
+  background: var(--kartu);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+/* Paragraf dalam kartu diberi jarak antar baris */
+.kartu p {
+  margin-bottom: 14px;
+}
+
+.kartu p:last-child {
+  margin-bottom: 0;
+}
+
+.kartu h3 {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+/* ================================
+   GRID — dua kolom dan tiga kolom
+   ================================ */
+.grid-dua {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dua kolom sama lebar */
+  gap: 20px;
+}
+
+.grid-tiga {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Tiga kolom sama lebar */
+  gap: 20px;
+}
+
+/* ================================
+   PROGRESS BAR SKILL
+   ================================ */
+.skill-item {
+  margin-bottom: 14px;
+}
+
+.skill-label {
+  display: flex;
+  justify-content: space-between; /* Nama skill kiri, persen kanan */
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+/* Wadah bar abu-abu */
+.bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Isi bar oranye — lebarnya diatur langsung di HTML via style="width: X%" */
+.isi {
+  height: 100%;
+  background: var(--aksen);
+  border-radius: 10px;
+}
+
+/* ================================
+   LIST TOOLS
+   ================================ */
+.list-tools {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-tools li {
+  font-size: 14px;
+}
+
+/* ================================
+   TIMELINE
+   ================================ */
+.timeline {
+  display: flex;
+  flex-direction: column; /* Susun item dari atas ke bawah */
+  gap: 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 32px;
+  position: relative;
+}
+
+/* Garis vertikal yang menghubungkan tiap item */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 7px;                  /* Sejajar dengan tengah titik (titik ukuran 16px) */
+  top: 16px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-item:last-child::before {
+  display: none;              /* Garis tidak muncul di item terakhir */
+}
+
+/* Titik bulat di kiri timeline */
+.titik {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--aksen);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.tahun {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aksen);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.konten-timeline h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.konten-timeline p {
+  font-size: 14px;
+  color: var(--redup);
+}
+
+/* ================================
+   KARTU KONTAK
+   ================================ */
+.kartu-kontak {
+  background: var(--kartu);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column; /* Ikon, judul, teks tersusun ke bawah */
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  transition: border-color 0.2s;
+}
+
+.kartu-kontak:hover {
+  border-color: var(--aksen);
+}
+
+.ikon-kontak {
+  font-size: 32px;
+  margin-bottom: 4px;
+}
+
+.kartu-kontak strong {
+  font-size: 15px;
+}
+
+.kartu-kontak span {
+  font-size: 13px;
+  color: var(--redup);
+}
+
+/* ================================
+   FOOTER
+   ================================ */
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 13px;
+  color: var(--redup);
+  border-top: 1px solid var(--border);
+}
+
+/* ================================
+   RESPONSIVE — layar kecil / HP
+   ================================ */
+@media (max-width: 640px) {
+  #hero {
+    flex-direction: column;     /* Susun vertikal di HP */
+    text-align: center;
+  }
+
+  .hero-teks h1 {
+    font-size: 36px;
+  }
+
+  .grid-dua,
+  .grid-tiga {
+    grid-template-columns: 1fr; /* Satu kolom saja di HP */
+  }
+
+  nav {
+    padding: 14px 20px;
+  }
+
+  .nav-links {
+    display: none;              /* Sembunyikan links nav di HP */
+  }
+}
